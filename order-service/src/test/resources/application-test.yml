@@ -1,0 +1,3 @@
+lunchbatch:
+  scheduling-enabled: false
+  events-stream: lunchbatch.events.test

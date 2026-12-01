@@ -1,0 +1,22 @@
+# Postgres and Redis are expected to be managed services (e.g. RDS / ElastiCache or Cloud SQL / Memorystore).
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: lunchbatch-config
+  namespace: lunchbatch
+data:
+  DB_URL: jdbc:postgresql://postgres.lunchbatch.svc.cluster.local:5432/lunchbatch
+  REDIS_HOST: redis.lunchbatch.svc.cluster.local
+  REDIS_ADDR: redis.lunchbatch.svc.cluster.local:6379
+  EVENTS_STREAM: lunchbatch.events
+---
+# Example only: in a real cluster this comes from a secret manager (External Secrets, Sealed Secrets, etc.).
+apiVersion: v1
+kind: Secret
+metadata:
+  name: lunchbatch-db
+  namespace: lunchbatch
+type: Opaque
+stringData:
+  DB_USER: lunchbatch
+  DB_PASSWORD: change-me

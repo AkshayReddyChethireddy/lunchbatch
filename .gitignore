@@ -1,0 +1,9 @@
+target/
+*.class
+.idea/
+*.iml
+.vscode/
+.DS_Store
+/dispatch-worker/dispatch-worker
+/dispatch-worker/bin/
+.env

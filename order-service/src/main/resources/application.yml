@@ -1,0 +1,42 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  application:
+    name: order-service
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/lunchbatch}
+    username: ${DB_USER:lunchbatch}
+    password: ${DB_PASSWORD:lunchbatch}
+    hikari:
+      maximum-pool-size: ${DB_POOL_SIZE:20}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc.time_zone: UTC
+  flyway:
+    enabled: true
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+
+lunchbatch:
+  events-stream: ${EVENTS_STREAM:lunchbatch.events}
+  idempotency-ttl: PT24H
+  cutoff-scan-interval-ms: ${CUTOFF_SCAN_INTERVAL_MS:15000}
+  outbox-relay-interval-ms: ${OUTBOX_RELAY_INTERVAL_MS:500}
+  outbox-batch-size: 200
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
